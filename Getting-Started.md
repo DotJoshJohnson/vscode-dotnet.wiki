@@ -1,18 +1,25 @@
-```csharp
-using VSCode;
-using VSCode.Editor;
+1. Create a new .NET Core console project.<br />
+  :construction: **TODO: Add Screenshot**
 
-namespace MyNamespace
-{
-    static class MyClass
-    {
-        static void Main()
-        {
-            LanguageServer server = new LanguageServer();
-            EditorFeatureSet editor = server.ActivateFeatureSet<EditorFeatureset>();
+2. Install the NuGet package: `Install-Package VSCode`.<br />
+  :construction: **TODO: Add Screenshot**
+
+3. Spin up your language server!
+  ```csharp
+  using VSCode;
+  using VSCode.Editor;
+
+  namespace MyNamespace
+  {
+      static class MyClass
+      {
+          static void Main()
+          {
+              LanguageServer server = new LanguageServer();
+              EditorFeatureSet editor = server.GetFeatureSet<EditorFeatureSet>();
             
-            editor.ShowMessage(MessageTypes.Info, "Hello from .NET!");
-        }
-    }
-}
-```
+              editor.ShowMessage(MessageTypes.Info, "Hello from .NET!");
+          }
+      }
+  }
+  ```
