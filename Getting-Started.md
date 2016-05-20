@@ -17,8 +17,12 @@
           {
               LanguageServer server = new LanguageServer();
               EditorFeatureSet editor = server.GetFeatureSet<EditorFeatureSet>();
+
+              server.Start();
             
               editor.ShowMessage(MessageTypes.Info, "Hello from .NET!");
+
+              server.Stop();
           }
       }
   }
