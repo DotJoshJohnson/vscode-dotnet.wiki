@@ -1,3 +1,2 @@
-### API Reference
+* [API Reference](api/Home)
 * [Getting Started](getting-started)
-* [Editor Features](editor-features)
