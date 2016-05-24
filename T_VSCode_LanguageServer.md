@@ -66,6 +66,24 @@ SendRequestAsync()
  method should be used instead of listening to this event when sending normal requests.</td></tr></table>&nbsp;
 <a href="#languageserver-class">Back to Top</a>
 
+## Examples
+
+**C#**<br />
+``` C#
+ServerCapabilities capabilities = new ServerCapabilities
+{
+    TextDocumentSync = TextdocumentSyncKind.Incremental
+};
+
+LanguageServer server = new LanguageServer(capabilities);
+EditorFeatures editor = new EditorFeatures(server);
+
+server.Start();
+
+editor.LogMessage(MessageType.Info, "Hello World!");
+```
+
+
 ## See Also
 
 
