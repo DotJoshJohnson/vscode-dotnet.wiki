@@ -15,8 +15,13 @@
       {
           static void Main()
           {
-              LanguageServer server = new LanguageServer();
-              EditorFeatureSet editor = server.GetFeatureSet<EditorFeatureSet>();
+              ServerCapabilities capabilities = new ServerCapabilities
+              {
+                  TextDocumentSync = TextDocumentSyncKind.Incremental
+              };
+
+              LanguageServer server = new LanguageServer(capabilities);
+              EditorFeatures editor = new EditorFeatures(server);
 
               server.Start();
             
